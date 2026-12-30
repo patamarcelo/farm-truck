@@ -90,11 +90,15 @@ export const refreshUserData = async (dispatch) => {
 		...backendCustomClaims,
 	};
 
-	const projetos = normalizeProjetos(
-		customAttrs?.projetosLiberados ||
-		customAttrs?.projetos ||
-		customAttrs?.fazendas
-	);
+	// Full project grants come from the authenticated Django endpoint.
+	const projectResponse = await fetch("https://diamante-quality.up.railway.app/diamante/farm-applicacoes/project-access/me/", {
+		headers: { Authorization: `Bearer ${freshToken}` },
+	});
+	if (!projectResponse.ok) throw new Error("Não foi possível atualizar os projetos liberados.");
+	const projectData = await projectResponse.json();
+	if (!Array.isArray(projectData.projetosLiberados)) throw new Error("Permissões de projetos inválidas.");
+	const projetos = normalizeProjetos(projectData.projetosLiberados);
+	customAttrs.projetosLiberados = projetos;
 
 	const normalizedUser = {
 		uid,
@@ -108,15 +112,8 @@ export const refreshUserData = async (dispatch) => {
 	dispatch(setUser(normalizedUser));
 	dispatch(setUserAttr(customAttrs));
 
-	if (projetos.length > 0) {
-		dispatch(setProjetos(projetos));
-	} else {
-		console.log("refreshUserData: nenhum projeto encontrado", {
-			claims,
-			reloadAttrs,
-			backendCustomClaims,
-		});
-	}
+	// Empty is a valid revocation: never retain the previous selection.
+	dispatch(setProjetos(projetos));
 
 	await AsyncStorage.multiSet([
 		["token", freshToken],
