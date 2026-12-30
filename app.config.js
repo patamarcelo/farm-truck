@@ -1,3 +1,5 @@
+const APP_VERSION = "1.0.45";
+
 export default ({ config }) => {
   
   const GOOGLE_MAPS_API_KEY =
@@ -7,7 +9,7 @@ export default ({ config }) => {
     ...config,
     name: "FarmTruck",
     slug: "farm-truck",
-    version: "1.0.44",
+    version: APP_VERSION,
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
@@ -40,7 +42,7 @@ export default ({ config }) => {
     ],
     ios: {
       ...config.ios,
-      buildNumber: "1.0.44",
+      buildNumber: "57",
       supportsTablet: true,
       bundleIdentifier: "com.patamarcelo.farmtruck",
       config: {
@@ -87,7 +89,7 @@ export default ({ config }) => {
     android: {
       ...config.android,
       package: "com.patamarcelo.farmtruck",
-      versionCode: 44,
+      versionCode: 60,
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#ffffff"
@@ -112,7 +114,7 @@ export default ({ config }) => {
         projectId: "075458d8-8b7f-45b4-87cb-83f54f03c491"
       }
     },
-    runtimeVersion: "exposdk:46.0.0",
+    runtimeVersion: APP_VERSION,
     updates: {
       url: "https://u.expo.dev/075458d8-8b7f-45b4-87cb-83f54f03c491"
     }
